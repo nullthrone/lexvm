@@ -261,7 +261,7 @@ The policy behind this is described in
 ```mermaid
 flowchart LR
   REPO["Repository, main"] -->|pages.yml| PAGES["GitHub Pages<br/>nullthrone.github.io/lexvm/"]
-  REPO -->|tag v*, release.yml| REL["GitHub Release"]
+  REPO -->|release PR merged, release-please.yml + release.yml| REL["GitHub Release"]
   PAGES -->|first visit| SW["Service worker<br/>precaches the build"]
   SW -->|later launches, offline| APP["Installed player"]
   PAGES -->|download| FILE["lexvm-offline.html"]

@@ -216,10 +216,14 @@ Progress: [milestones](https://github.com/nullthrone/lexvm/milestones) and
 ## 🚀 Deployment
 
 Every push to `main` builds the player and deploys it to GitHub Pages
-([`.github/workflows/pages.yml`](.github/workflows/pages.yml)). Pushing a tag
-`v*` creates a GitHub Release with `lexvm-offline.html`, the compiled content
-packs and a `SHA256SUMS.txt` attached
-([`.github/workflows/release.yml`](.github/workflows/release.yml)).
+([`.github/workflows/pages.yml`](.github/workflows/pages.yml)). Releases come
+from [release-please](.github/workflows/release-please.yml): it keeps a release
+pull request open that bumps the version and the [changelog](CHANGELOG.md)
+from the Conventional Commits on `main`. Merging it creates the `v*` tag and the
+GitHub Release, and attaches `lexvm-offline.html`, the compiled content packs
+and a `SHA256SUMS.txt`
+([`.github/workflows/release.yml`](.github/workflows/release.yml)). Close and
+reopen the release pull request before merging it, so CI runs on it.
 
 One-time repository settings for maintainers:
 
@@ -227,6 +231,9 @@ One-time repository settings for maintainers:
   the Pages workflow can deploy.
 - **Settings → Code security → Private vulnerability reporting = enabled**,
   which [SECURITY.md](SECURITY.md) relies on.
+- **Settings → Actions → General → Allow GitHub Actions to create and
+  approve pull requests = enabled**, so release-please can open the release
+  pull request.
 
 ## 🤝 Contributing
 
