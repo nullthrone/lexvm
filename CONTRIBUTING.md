@@ -129,17 +129,21 @@ them needs an [ADR](docs/adr/README.md).
 
 ## Commit messages
 
-There is no strict convention. Write commit messages in the imperative mood,
-concise and specific:
+Use [Conventional Commits](https://www.conventionalcommits.org/): release-please
+reads them on `main` to pick the next version and write the changelog (`fix:` →
+patch, `feat:` → minor before 1.0, `docs:`, `test:`, `ci:`, `chore:` and
+`refactor:` release nothing). Commits without a type are left out of releases.
+Write the description in the imperative mood, concise and specific:
 
 ```
-Add German parser synonyms for "untersuche"
+fix(parser): add German synonyms for "untersuche"
 
 Players typed "untersuche" and "untersuch" and got "unknown verb".
 ```
 
-- Subject line in the imperative ("Fix", "Add", "Remove"), at most about 72
-  characters, no trailing period.
+- Subject line `type(scope): description` with the description in the
+  imperative ("fix: …", "feat: add …"), at most about 72 characters, no
+  trailing period.
 - A body when the reason is not obvious: what was wrong and why this is the
   fix.
 - Reference issues in the body (`Fixes #42`).

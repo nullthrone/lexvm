@@ -1,11 +1,19 @@
 # On a version tag (v*), builds the player and publishes a GitHub Release with the
 # single-file offline build and the compiled content packs attached.
 # Tags with a hyphen (v0.1.0-rc.1) become pre-releases.
+# release-please.yml calls this workflow with the tag after it created the tag and release; the release
+# then exists and this workflow only uploads the assets to it.
 name: Release
 
 on:
   push:
     tags: ["v*"]
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to build and publish (v*)
+        required: true
+        type: string
 
 # Least privilege: the build job (which runs npm ci and third-party build code) gets a read-only token;
 # only the publish job, which runs nothing but the GitHub CLI, may write releases.
@@ -13,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -26,6 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: ${{ inputs.tag || github.ref }}
           persist-credentials: false
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -84,7 +93,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
           if gh release view "$TAG" >/dev/null 2>&1; then
